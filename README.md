@@ -102,7 +102,7 @@ paper-deep-reader/
 请根据这份精读卡生成课程汇报提纲和逐页演讲稿，保持数据、术语与结论一致。
 ```
 
-如果只有标题或摘要，Skill 只应进行明确标注的初步阅读，不应假装完成全文精读。
+如果只有标题或摘要，Skill 只进行明确标注的初步阅读，不假装完成全文精读。
 
 ## 精读卡结构
 
@@ -157,20 +157,6 @@ FAIL
 
 此外，已检查 YAML frontmatter 字段、技能目录命名、Markdown 内部引用和压缩包完整性。测试脚本未运行论文作者代码，因此不把论文结果表述为本地复现结果。
 
-## 上传到 GitHub
-
-如果希望将技能目录本身作为仓库根目录，可在该目录中执行：
-
-```bash
-git init
-git add .
-git commit -m "Initial release of paper-deep-reader"
-git branch -M main
-git remote add origin https://github.com/<your-github-username>/paper-deep-reader.git
-git push -u origin main
-```
-
-请先将 `<your-github-username>` 替换为自己的 GitHub 用户名，并确保远程仓库地址与实际仓库一致。若远程仓库已经包含提交，先检查远程内容，不要直接强制推送。
 
 ## 适用范围与限制
 
