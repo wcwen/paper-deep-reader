@@ -157,20 +157,6 @@ The validator checks basic structure and evidence conventions. It does not repla
 
 YAML frontmatter fields, skill-directory naming, internal Markdown links, and archive integrity were also checked. The test workflow did not run the paper authors' code, so reported results are not described as locally reproduced findings.
 
-## Publishing on GitHub
-
-To use the skill directory itself as the repository root, run:
-
-```bash
-git init
-git add .
-git commit -m "Initial release of paper-deep-reader"
-git branch -M main
-git remote add origin https://github.com/<your-github-username>/paper-deep-reader.git
-git push -u origin main
-```
-
-Replace `<your-github-username>` with your GitHub username and confirm that the remote URL matches the repository you created. If the remote repository already contains commits, inspect them before proceeding; do not force-push over existing work.
 
 ## Scope and Limitations
 
