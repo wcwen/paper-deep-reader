@@ -69,20 +69,53 @@ paper-deep-reader/
 ├── SKILL.md
 ├── README.md
 ├── README.en.md
+├── example.md             # 真实任务、量化基线、问题披露与推广场景
+├── cycle-log.md           # 循环账本与下一版改进杠杆
+├── assets/                # 报告流程图与真实终端记录的可视化
+├── examples/              # 双轨精读卡、反例和原始终端日志
 ├── references/
-│   ├── research-paper.md    # 研究型论文三遍阅读法与 15 问
-│   ├── review-paper.md      # 综述型论文三遍阅读法与 15 问
-│   ├── reading-card.md      # 七部分结构化精读卡模板
-│   └── presentation.md      # 双轨汇报提纲与演讲稿派生规则
+│   ├── research-paper.md  # 研究型论文三遍阅读法与 15 问
+│   ├── review-paper.md    # 综述型论文三遍阅读法与 15 问
+│   ├── reading-card.md    # 七部分结构化精读卡模板
+│   └── presentation.md    # 双轨汇报提纲与演讲稿派生规则
 └── scripts/
     └── check_reading_card.py
 ```
 
 `SKILL.md` 只保留核心工作流程；详细阅读框架按需加载，减少不必要的上下文占用。
 
-## 使用方式
+## Quick Start
 
-在支持该 Skill 规范的环境中导入 `.skill` 文件，或将技能文件夹放入客户端支持的技能目录。具体导入入口和自动触发方式以所用客户端为准。
+### 1. 克隆仓库并复现真实校验
+
+```bash
+git clone https://github.com/wcwen/paper-deep-reader.git
+cd paper-deep-reader
+
+python3 scripts/check_reading_card.py examples/misa_research_reading_card.md --type research --depth 3
+python3 scripts/check_reading_card.py examples/mml_survey_reading_card.md --type review --depth 3
+```
+
+前两条命令均应输出 `PASS`。还可以运行故意缺少页码证据与推断标记的反例：
+
+```bash
+python3 scripts/check_reading_card.py examples/invalid_reading_card.md --type research --depth 3
+```
+
+该命令应输出两项 `ERROR`，以 `FAIL` 结束并返回退出码 `1`。三份原始终端输出保存在 [`examples/logs/`](examples/logs/) 中。
+
+### 2. 在 Agent 中使用
+
+本仓库以源码形式发布。将完整的 `paper-deep-reader` 目录导入支持本地 `SKILL.md` 的客户端，不要只复制 `SKILL.md` 而遗漏 `references/` 和 `scripts/`。具体导入入口、技能目录和自动触发行为以所用客户端为准，首次使用时应实际验证。
+
+### 3. 查看课程实测材料
+
+- [实战使用报告](example.md)
+- [研究型论文精读卡](examples/misa_research_reading_card.md)
+- [综述型论文精读卡](examples/mml_survey_reading_card.md)
+- [循环账本](cycle-log.md)
+
+## 使用方式
 
 导入后，可以上传论文全文并使用类似指令：
 
@@ -102,7 +135,7 @@ paper-deep-reader/
 请根据这份精读卡生成课程汇报提纲和逐页演讲稿，保持数据、术语与结论一致。
 ```
 
-如果只有标题或摘要，Skill 只进行明确标注的初步阅读，不假装完成全文精读。
+如果只有标题或摘要，Skill 只应进行明确标注的初步阅读，不应假装完成全文精读。
 
 ## 精读卡结构
 
@@ -157,6 +190,20 @@ FAIL
 
 此外，已检查 YAML frontmatter 字段、技能目录命名、Markdown 内部引用和压缩包完整性。测试脚本未运行论文作者代码，因此不把论文结果表述为本地复现结果。
 
+## 上传到 GitHub
+
+如果希望将技能目录本身作为仓库根目录，可在该目录中执行：
+
+```bash
+git init
+git add .
+git commit -m "Initial release of paper-deep-reader"
+git branch -M main
+git remote add origin https://github.com/<your-github-username>/paper-deep-reader.git
+git push -u origin main
+```
+
+请先将 `<your-github-username>` 替换为自己的 GitHub 用户名，并确保远程仓库地址与实际仓库一致。若远程仓库已经包含提交，先检查远程内容，不要直接强制推送。
 
 ## 适用范围与限制
 

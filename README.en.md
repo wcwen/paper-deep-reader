@@ -69,20 +69,53 @@ paper-deep-reader/
 ├── SKILL.md
 ├── README.md
 ├── README.en.md
+├── example.md             # Real task, quantitative baseline, limitations, and reuse scenarios
+├── cycle-log.md           # Iteration ledger and next-version levers
+├── assets/                # Workflow diagram and visual rendering of actual terminal logs
+├── examples/              # Dual-track cards, a negative example, and original logs
 ├── references/
-│   ├── research-paper.md    # Three-pass framework and 15 questions for research papers
-│   ├── review-paper.md      # Three-pass framework and 15 questions for review papers
-│   ├── reading-card.md      # Seven-section structured reading-card template
-│   └── presentation.md      # Track-specific presentation and script derivation rules
+│   ├── research-paper.md  # Three-pass framework and 15 questions for research papers
+│   ├── review-paper.md    # Three-pass framework and 15 questions for review papers
+│   ├── reading-card.md    # Seven-section structured reading-card template
+│   └── presentation.md    # Track-specific presentation and script derivation rules
 └── scripts/
     └── check_reading_card.py
 ```
 
 `SKILL.md` contains only the core workflow. Detailed reading frameworks are loaded on demand to reduce unnecessary context usage.
 
-## Usage
+## Quick Start
 
-Import the `.skill` file in an environment that supports this Skill convention, or place the skill folder in a skill directory supported by the client. The import entry point and automatic triggering behavior depend on the client.
+### 1. Clone the repository and reproduce the validation results
+
+```bash
+git clone https://github.com/wcwen/paper-deep-reader.git
+cd paper-deep-reader
+
+python3 scripts/check_reading_card.py examples/misa_research_reading_card.md --type research --depth 3
+python3 scripts/check_reading_card.py examples/mml_survey_reading_card.md --type review --depth 3
+```
+
+Both positive checks should print `PASS`. You can also run a deliberately invalid example with missing page evidence and inference markers:
+
+```bash
+python3 scripts/check_reading_card.py examples/invalid_reading_card.md --type research --depth 3
+```
+
+This command should report two `ERROR` lines, print `FAIL`, and exit with status `1`. The original terminal outputs are preserved in [`examples/logs/`](examples/logs/).
+
+### 2. Use the Skill in an agent
+
+This repository publishes the Skill as source files. Import the complete `paper-deep-reader` directory in a client that supports local `SKILL.md` skills. Do not copy only `SKILL.md` while omitting `references/` and `scripts/`. The import interface, skill directory, and automatic triggering behavior depend on the client and should be verified during first use.
+
+### 3. Inspect the course assessment materials
+
+- [Field-test report](example.md)
+- [Research-paper reading card](examples/misa_research_reading_card.md)
+- [Review-paper reading card](examples/mml_survey_reading_card.md)
+- [Iteration ledger](cycle-log.md)
+
+## Usage
 
 After importing the Skill, upload the full paper and use prompts such as:
 
@@ -157,6 +190,20 @@ The validator checks basic structure and evidence conventions. It does not repla
 
 YAML frontmatter fields, skill-directory naming, internal Markdown links, and archive integrity were also checked. The test workflow did not run the paper authors' code, so reported results are not described as locally reproduced findings.
 
+## Publishing on GitHub
+
+To use the skill directory itself as the repository root, run:
+
+```bash
+git init
+git add .
+git commit -m "Initial release of paper-deep-reader"
+git branch -M main
+git remote add origin https://github.com/<your-github-username>/paper-deep-reader.git
+git push -u origin main
+```
+
+Replace `<your-github-username>` with your GitHub username and confirm that the remote URL matches the repository you created. If the remote repository already contains commits, inspect them before proceeding; do not force-push over existing work.
 
 ## Scope and Limitations
 
