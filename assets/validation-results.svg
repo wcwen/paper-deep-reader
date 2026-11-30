@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Actual validator terminal results</title>
+  <desc id="desc">Graphic transcription of three saved terminal logs. Research and review cards pass. The invalid sample fails with two errors.</desc>
+  <rect width="1200" height="600" fill="#0f172a"/>
+  <style>
+    .title { font: 700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }
+    .note { font: 400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }
+    .cmd { font: 400 15px "SFMono-Regular", Consolas, monospace; fill: #7dd3fc; }
+    .out { font: 400 16px "SFMono-Regular", Consolas, "PingFang SC", monospace; fill: #e2e8f0; }
+    .pass { font: 700 17px "SFMono-Regular", Consolas, monospace; fill: #4ade80; }
+    .fail { font: 700 17px "SFMono-Regular", Consolas, monospace; fill: #f87171; }
+    .error { font: 400 16px "SFMono-Regular", Consolas, "PingFang SC", monospace; fill: #fca5a5; }
+  </style>
+  <text x="45" y="48" class="title">Actual terminal output</text>
+  <text x="45" y="76" class="note">Transcribed verbatim from examples/logs/*.txt; this is a graphic rendering, not a staged screenshot.</text>
+
+  <text x="45" y="120" class="cmd">$ python3 scripts/check_reading_card.py examples/misa_research_reading_card.md --type research --depth 3</text>
+  <text x="65" y="151" class="out">INFO: 页码证据 14 处；错误 0；警告 0</text>
+  <text x="65" y="180" class="pass">PASS</text>
+
+  <text x="45" y="235" class="cmd">$ python3 scripts/check_reading_card.py examples/mml_survey_reading_card.md --type review --depth 3</text>
+  <text x="65" y="266" class="out">INFO: 页码证据 25 处；错误 0；警告 0</text>
+  <text x="65" y="295" class="pass">PASS</text>
+
+  <text x="45" y="350" class="cmd">$ python3 scripts/check_reading_card.py examples/invalid_reading_card.md --type research --depth 3</text>
+  <text x="65" y="381" class="error">ERROR: 页码证据不足：找到 0 处，深度 3 至少需要 5 处</text>
+  <text x="65" y="410" class="error">ERROR: 缺少【推断】标记，无法区分个人判断与论文原文</text>
+  <text x="65" y="439" class="out">INFO: 页码证据 0 处；错误 2；警告 0</text>
+  <text x="65" y="468" class="fail">FAIL</text>
+
+  <text x="45" y="530" class="note">Interpretation: PASS validates structure and evidence markers only. It does not validate scholarly correctness.</text>
+  <text x="45" y="558" class="note">The negative test records a reproducible failure condition and returns exit status 1.</text>
+</svg>
